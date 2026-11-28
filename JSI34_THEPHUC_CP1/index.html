@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkpoint 2 - Profile cá nhân (Firebase)</title>
+  <link rel="stylesheet" href="./src/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Thanh trạng thái Auth -->
+    <header class="header">
+      <h1>Hồ Sơ Cá Nhân</h1>
+      <div id="auth-controls">
+        <button id="btn-google-login" class="btn btn-primary">Đăng nhập với Google</button>
+        <button id="btn-logout" class="btn btn-secondary hidden">Đăng xuất</button>
+      </div>
+    </header>
+
+    <p id="status-msg" class="status-msg">Đăng nhập bằng Google hoặc email và mật khẩu để xem và chỉnh sửa hồ sơ.</p>
+
+    <section id="email-auth-section" class="auth-card">
+      <h2>Đăng nhập bằng email</h2>
+      <form id="email-auth-form" class="auth-form">
+        <div class="form-group">
+          <label for="auth-email">Email</label>
+          <input type="email" id="auth-email" autocomplete="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Mật khẩu</label>
+          <input type="password" id="auth-password" autocomplete="current-password" minlength="6" required />
+        </div>
+        <div class="auth-actions">
+          <button type="submit" class="btn btn-primary">Đăng nhập</button>
+          <button type="button" id="btn-create-account" class="btn btn-outline">Tạo tài khoản</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Khu vực Profile (chỉ hiện khi đã đăng nhập) -->
+    <main id="profile-section" class="profile-card hidden">
+      <div class="avatar-box">
+        <img
+          id="avatar-preview"
+          src="https://via.placeholder.com/120?text=Avatar"
+          alt="Ảnh đại diện"
+        />
+        <label for="avatar-input" class="btn btn-outline">Chọn ảnh đại diện</label>
+        <input type="file" id="avatar-input" accept="image/*" hidden />
+        <button id="btn-upload-avatar" class="btn btn-accent" disabled>Tải ảnh lên Storage</button>
+      </div>
+
+      <form id="profile-form" class="form-grid">
+        <div class="form-group">
+          <label for="full-name">Họ và tên</label>
+          <input type="text" id="full-name" placeholder="Nhập họ và tên" required />
+        </div>
+
+        <div class="form-group">
+          <label for="role-title">Chức danh / Vai trò</label>
+          <input type="text" id="role-title" placeholder="VD: Web Developer" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" readonly />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Số điện thoại</label>
+          <input type="tel" id="phone" placeholder="09xx xxx xxx" />
+        </div>
+
+        <div class="form-group">
+          <label for="address">Địa chỉ</label>
+          <input type="text" id="address" placeholder="Hà Nội, Việt Nam" />
+        </div>
+
+        <div class="form-group full-width">
+          <label for="bio">Giới thiệu bản thân</label>
+          <textarea id="bio" rows="3" placeholder="Viết vài dòng giới thiệu..."></textarea>
+        </div>
+
+        <div class="form-actions full-width">
+          <button type="submit" id="btn-save-profile" class="btn btn-primary">Lưu Profile vào Firestore</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script type="module" src="./src/js/script.js"></script>
+</body>
+</html>

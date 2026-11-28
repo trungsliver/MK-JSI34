@@ -1,0 +1,4 @@
+Tạo folder: [TenLop]_[HoTen]_CP1
+Ví dụ: JSI34_DucTrung_CP1
+
+Các cấu trúc folder (như các buổi học + tracnghiem.txt)
